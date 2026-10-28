@@ -128,10 +128,23 @@ CSAI-M* = 1 − CSAI-M / CSAI-M_random
 
 The permutation reference preserves validation group sizes. A score of zero indicates equal discrepancy to the reference, while negative values indicate greater discrepancy. When the reference discrepancy is zero, the implementation returns zero by convention. The reported mean relative score averages the split-level relative scores.
 
+## Assignment
+
+`label_func(training_features)` must return one hard label per training observation and a fitted model. Validation uses `model.predict(validation_features)`, or an explicit `assignment_func(model, validation_features)`. There is no independent validation reclustering fallback. The assignment must preserve training label meanings.
+
+For HDBSCAN, fit with `prediction_data=True` and pass the following callback to `run_csai_evaluation`:
+
+```python
+import hdbscan
+
+assignment_func = lambda model, validation: hdbscan.approximate_predict(model, validation)[0]
+```
+
+Install `hdbscan` separately with `python -m pip install hdbscan`. Other models without prediction likewise require a documented assignment extension. No particular extension is silently selected.
+
 ## Evaluation Notes
 
 - **Normalization:** scales are computed from training observations only. Zero MAD or IQR falls back to training standard deviation. Report the chosen scale because it can affect scores and rankings.
-- **Validation assignment:** models must predict validation labels in the training model’s label space. For algorithms without `predict`, supply `assignment_func`. Validation data are not independently reclustered.
 - **Unsupported comparisons:** missing validation groups or changed quantiles in a zero-scale feature make a split undefined. The overall score averages supported splits and is NaN if none are supported; report support counts alongside partial results.
 - **Noise:** training label `-1` is treated as a group. Validation-only noise has no corresponding training group and is excluded from scoring. Inspect the recorded coverage.
 
