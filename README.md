@@ -117,7 +117,7 @@ Supported comparisons: 25
 
 `25/25` means all five folds in all five repetitions have supported scores. Actual values depend on the data, settings and software environment. The relative-score line is printed by the README example using `last_results["overall_csai_m_star"]`.
 
-- **CSAI-M:** lower values indicate closer training–validation feature-profile agreement.
+- **CSAI-M:** Lower values indicate closer agreement between training and validation cluster profiles, supporting stability and validity assessment.
 - **Relative CSAI-M (CSAI-M*):** higher values indicate a greater reduction in discrepancy relative to permuted validation labels.
 
 For each split:
@@ -130,7 +130,7 @@ The permutation reference preserves validation group sizes. A score of zero indi
 
 ## Evaluation Notes
 
-- **Normalization:** scales are computed from training observations only. Raw MAD uses no 1.4826 multiplier. Zero MAD or IQR falls back to training standard deviation. Report the chosen scale because it can affect scores and rankings.
+- **Normalization:** scales are computed from training observations only. Zero MAD or IQR falls back to training standard deviation. Report the chosen scale because it can affect scores and rankings.
 - **Validation assignment:** models must predict validation labels in the training model’s label space. For algorithms without `predict`, supply `assignment_func`. Validation data are not independently reclustered.
 - **Unsupported comparisons:** missing validation groups or changed quantiles in a zero-scale feature make a split undefined. The overall score averages supported splits and is NaN if none are supported; report support counts alongside partial results.
 - **Noise:** training label `-1` is treated as a group. Validation-only noise has no corresponding training group and is excluded from scoring. Inspect the recorded coverage.
