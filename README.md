@@ -1,0 +1,161 @@
+# CSAI-M: Clustering Stability Assessment with Model Selection
+
+**CSAI-M** is a Python package for assessing clustering solutions through agreement between training and validation feature profiles. It extends the original CSAI framework using feature-wise quantiles and repeated rotating-fold validation. **Relative CSAI-M (CSAI-M*)** compares the observed discrepancy with a permutation-based reference.
+
+## Features
+
+- Compares corresponding clusters using feature-wise quantiles.
+- Uses rotating five-fold validation, repeated five times by default.
+- Supports training-feature normalization with MAD (default), IQR, standard deviation or range.
+- Supports clustering algorithms with native prediction or an explicitly supplied validation-assignment rule.
+- Provides raw and relative scores, support counts and assignment-stability diagnostics.
+- Supports empirical cluster-count selection using identical folds across candidate counts.
+
+## Requirements
+
+Python 3.10 or later. From the downloaded repository folder, install the dependencies for the text example:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Installation
+
+Install from local source:
+
+```bash
+python -m pip install .
+```
+
+For MiniLM and UMAP support:
+
+```bash
+python -m pip install '.[text]'
+```
+
+Use a separate environment from the original CSAI package, since both use the `csai` import name. GitHub/PyPI installation links for this version will be added when it is published.
+
+## Example Usage
+
+```python
+# Use the PyTorch backend for the frozen text encoder.
+import os
+os.environ["USE_TF"] = "0"
+os.environ["USE_TORCH"] = "1"
+
+from csai import CSAIEvaluator
+from sklearn.cluster import KMeans
+from sklearn.datasets import fetch_20newsgroups
+from sentence_transformers import SentenceTransformer
+import pandas as pd
+import re
+
+# Step 1: Load and clean data.
+newsgroups = fetch_20newsgroups(subset="all")
+df = pd.DataFrame({"text": newsgroups.data})
+df = df.sample(n=5000, random_state=42).reset_index(drop=True)
+texts = df["text"].fillna("").map(
+    lambda x: re.sub(r"\d+|[^\w\s]|\s+", " ", x.lower()).strip()
+).tolist()
+
+# Step 2: Compute frozen MiniLM embeddings.
+encoder = SentenceTransformer("all-MiniLM-L6-v2")
+df["embedding"] = encoder.encode(texts, convert_to_tensor=False).tolist()
+
+# Step 3: Define the clustering function.
+def kmeans_label_func(features):
+    model = KMeans(n_clusters=6, init="k-means++", n_init=10, random_state=42)
+    return model.fit_predict(features), model
+
+# Step 4: Choose normalization and evaluate.
+# Options: "mad" (default), "iqr", "sd", or "range".
+# UMAP is fitted on each training complement; validation uses transform.
+csai_m = CSAIEvaluator(n_components=10, random_state=42, scale="mad")
+score = csai_m.run_csai_evaluation(
+    df, key_col="embedding", label_func=kmeans_label_func,
+    n_splits=5, n_repeats=5, n_permutations=20
+)
+
+print("CSAI-M score:", score)
+print("Relative CSAI-M:", csai_m.last_results["overall_csai_m_star"])
+print("Normalization:", csai_m.scale)
+print("Supported comparisons:", csai_m.last_results["supported_comparisons"])
+```
+
+The first run may download 20 Newsgroups and MiniLM. Five folds and five repetitions give 25 training–validation comparisons. The runnable examples are [example_usage.py](example_usage.py) and [Example_CSAI_M.ipynb](Example_CSAI_M.ipynb).
+
+```bash
+python example_usage.py
+```
+
+If an existing environment reports a Transformers/Keras compatibility error, run the text example with:
+
+```bash
+USE_TF=0 USE_TORCH=1 python example_usage.py
+```
+
+For fixed numerical representations, use `PrecomputedCSAIMEvaluator(scale="mad")`; it skips UMAP. Evaluation on representations already fitted using the evaluation observations is conditional on those representations, rather than fully held-out evaluation of representation learning.
+
+## Example Output
+
+A successful run prints per-cluster and per-fold scores, followed by an overall summary. An abbreviated **illustrative output** is shown below; these numbers demonstrate the format and are not measured 20 Newsgroups results.
+
+```text
+Repeat 1 fold 1 | CSAI-M per cluster: [0.18, 0.22, 0.19, 0.21, 0.17, 0.23] |  CSAI-M across all clusters: 0.2
+Repeat 1 fold 2 | CSAI-M per cluster: [0.16, 0.2, 0.17, 0.19, 0.15, 0.21] |  CSAI-M across all clusters: 0.18
+Repeat 1 fold 3 | CSAI-M per cluster: [0.2, 0.24, 0.21, 0.23, 0.19, 0.25] |  CSAI-M across all clusters: 0.22
+Repeat 1 fold 4 | CSAI-M per cluster: [0.17, 0.21, 0.18, 0.2, 0.16, 0.22] |  CSAI-M across all clusters: 0.19
+Repeat 1 fold 5 | CSAI-M per cluster: [0.19, 0.23, 0.2, 0.22, 0.18, 0.24] |  CSAI-M across all clusters: 0.21
+... remaining repetitions omitted ...
+
+Overall CSAI-M across all splits: 0.2000, SD 0.0144 (25/25 splits supported)
+CSAI-M score: 0.2
+Relative CSAI-M: 0.8
+Normalization: mad
+Supported comparisons: 25
+```
+
+`25/25` means all five folds in all five repetitions have supported scores. Actual values depend on the data, settings and software environment. The relative-score line is printed by the README example using `last_results["overall_csai_m_star"]`.
+
+- **CSAI-M:** lower values indicate closer training–validation feature-profile agreement.
+- **Relative CSAI-M (CSAI-M*):** higher values indicate a greater reduction in discrepancy relative to permuted validation labels.
+
+For each split:
+
+```text
+CSAI-M* = 1 − CSAI-M / CSAI-M_random
+```
+
+The permutation reference preserves validation group sizes. A score of zero indicates equal discrepancy to the reference, while negative values indicate greater discrepancy. When the reference discrepancy is zero, the implementation returns zero by convention. The reported mean relative score averages the split-level relative scores.
+
+## Evaluation Notes
+
+- **Normalization:** scales are computed from training observations only. Raw MAD uses no 1.4826 multiplier. Zero MAD or IQR falls back to training standard deviation. Report the chosen scale because it can affect scores and rankings.
+- **Validation assignment:** models must predict validation labels in the training model’s label space. For algorithms without `predict`, supply `assignment_func`. Validation data are not independently reclustered.
+- **Unsupported comparisons:** missing validation groups or changed quantiles in a zero-scale feature make a split undefined. The overall score averages supported splits and is NaN if none are supported; report support counts alongside partial results.
+- **Noise:** training label `-1` is treated as a group. Validation-only noise has no corresponding training group and is excluded from scoring. Inspect the recorded coverage.
+
+## Complementary Analysis
+`last_results` includes split scores, relative scores, support information and cross-repeat ARI. This ARI measures assignment agreement across repetitions, not agreement with reference labels. For cluster-count selection, compare candidates on identical folds and state the support rule; minimize mean CSAI-M or maximize mean relative CSAI-M according to the prespecified selection procedure.
+
+Run the package checks with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Citation & Origin
+
+CSAI-M extends the original [CSAI project](https://github.com/AdaneNT/cluster-validity-csai). The original method was introduced in:
+
+> Tarekegn, A. N., Tessem, B., Rabbi, F. (2025). **A New Cluster Validation Index Based on Stability Analysis.** Proceedings of the 14th International Conference on Pattern Recognition Applications and Methods (ICPRAM), pp. 377–384. DOI: [10.5220/0013309100003905](https://doi.org/10.5220/0013309100003905).
+
+This citation describes the original method; the CSAI-M extension is documented in this repository.
+
+## License
+
+See [LICENSE](LICENSE) for the terms of use.
+
+## Acknowledgements
+
+This research work is funded by **SFI MediaFutures Partners** and the **Research Council of Norway** (Grant number: 309339).
