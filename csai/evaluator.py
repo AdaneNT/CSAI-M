@@ -5,8 +5,6 @@ Feature scale (constructor argument `scale`): "mad" by default: raw median absol
 Zero MAD falls back to training SD (ddof=1). Alternatives: "iqr", "sd", "range".
 A zero fallback SD invokes the existing constant-feature discrepancy rule.
 
-Each of the B = R*K training-validation splits is scored with the normalized
-quantile discrepancy; split scores are averaged into the global CSAI-M score.
 """
 import contextlib
 import io
