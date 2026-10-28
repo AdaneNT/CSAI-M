@@ -7,9 +7,6 @@ A zero fallback SD invokes the existing constant-feature discrepancy rule.
 
 Each of the B = R*K training-validation splits is scored with the normalized
 quantile discrepancy; split scores are averaged into the global CSAI-M score.
-Noise label -1 in a training solution is a scored group. Validation observations
-labelled -1 when the training solution has no noise group are excluded and counted.
-Missing validation groups invalidate a split.
 """
 import contextlib
 import io
