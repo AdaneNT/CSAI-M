@@ -119,7 +119,7 @@ Supported comparisons: 25
 `25/25` means all five folds in all five repetitions have supported scores. Actual values depend on the data, settings and software environment. The relative-score line is printed by the README example using `last_results["overall_csai_m_star"]`.
 
 - **CSAI-M:** Lower values indicate closer agreement between training and validation cluster profiles, that is, greater clustering stability.
-- **Relative CSAI-M (CSAI-M*):** higher values indicate a greater reduction in discrepancy relative to permuted validation labels. CSAI-M* is the criterion for assessing validity and for selecting the number of clusters.
+- **Relative CSAI-M (CSAI-M\*)** higher values indicate a greater reduction in discrepancy relative to permuted validation labels. CSAI-M* is the criterion for assessing validity and for selecting the number of clusters.
 
 For each split:
 
