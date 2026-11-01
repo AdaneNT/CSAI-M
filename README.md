@@ -1,7 +1,7 @@
 # CSAI-M: Clustering Stability Assessment with Model Selection
 
 **CSAI-M** is a Python package for assessing the stability of clustering solutions through agreement between training and validation feature profiles. It extends the original CSAI framework using feature-wise quantiles and repeated rotating-fold validation. 
-**Relative CSAI-M (CSAI-M\*)** compares the observed discrepancy with a permutation-based reference and serves as a relative validity criterion for selecting the number of clusters.
+**SAI-M\*(Relative CSAI-M )** compares the observed discrepancy with a permutation-based reference and serves as a relative validity criterion for selecting the number of clusters.
 
 ## Features
 
