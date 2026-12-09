@@ -12,6 +12,14 @@
 - Provides raw and relative scores, support counts and assignment-stability diagnostics.
 - Supports empirical cluster-count selection using identical folds across candidate counts.
 
+## Try CSAI-M online
+
+[Open the CSAI-M Web Evaluator](https://huggingface.co/spaces/Adane004/CSAI-M)
+
+Upload a numerical CSV or try an example dataset to compare clustering
+methods and cluster counts using CSAI-M*, other validity indices, and plots.
+No installation required.
+
 ## Requirements
 
 Python 3.10–3.12. This release retains NumPy 1.x compatibility; Python 3.13 and later are not supported by this dependency set. From the downloaded repository folder, install the dependencies for the text example:
