@@ -1,13 +1,37 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "csai-m"
-version = "0.5.0"
-description = "CSAI-M feature-profile agreement evaluation (IQR feature scale)"
-requires-python = ">=3.10"
+dynamic = ["version"]
+description = "Clustering stability assessment and model selection using feature-profile agreement"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = "LicenseRef-Academic-NonCommercial"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Adane Nega Tarekegn"},
+    {name = "Fazle Rabbi"},
+    {name = "Bjørnar Tessem"},
+]
+keywords = ["clustering", "cluster-validation", "stability", "model-selection", "csai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = ["numpy>=1.23,<2", "pandas>=1.5,<3", "scikit-learn>=1.2,<1.8", "scipy>=1.9"]
+
+[project.urls]
+Homepage = "https://github.com/AdaneNT/CSAI-M"
+Repository = "https://github.com/AdaneNT/CSAI-M"
+Documentation = "https://github.com/AdaneNT/CSAI-M/blob/main/README_detailed.md"
+Issues = "https://github.com/AdaneNT/CSAI-M/issues"
 
 [project.optional-dependencies]
 text = ["sentence-transformers>=2.7,<4", "umap-learn>=0.5.6,<0.6", "numba>=0.60,<0.62"]
@@ -16,4 +40,8 @@ plot = ["matplotlib>=3.6,<4"]
 notebook = ["jupyterlab>=4,<5"]
 
 [tool.setuptools.packages.find]
-include = ["csai*"]
+include = ["csai", "csai.*"]
+namespaces = false
+
+[tool.setuptools.dynamic]
+version = {attr = "csai.__version__"}

@@ -4,7 +4,7 @@ CSAI-M compares feature-wise quantiles of corresponding training and validation 
 
 ## Installation
 
-From this folder, preferably in a clean Python environment:
+Use Python 3.10–3.12 in a clean environment. The distribution name is `csai-m` and the import name is `csai`; do not install it alongside the original CSAI distribution, which uses the same import name. From this folder:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -143,4 +143,4 @@ This package extends the original CSAI framework. Original project: https://gith
 
 ## License
 
-See LICENSE.
+Academic, non-commercial use only. See LICENSE for the full terms.
