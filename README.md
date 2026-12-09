@@ -16,9 +16,9 @@
 
 [Open the CSAI-M Web Evaluator](https://huggingface.co/spaces/Adane004/CSAI-M)
 
-Upload a numerical CSV or try an example dataset to compare clustering
-methods and cluster counts using CSAI-M*, other validity indices, and plots.
-No installation required.
+Upload a CSV, Excel or TSV file, or try an example dataset, to assess the stability
+of your clustering (CSAI-M) and its validity relative to chance (CSAI-M\*), and to
+select the best number of clusters and algorithm. No installation required.
 
 ## Requirements
 
