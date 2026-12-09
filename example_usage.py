@@ -1,4 +1,9 @@
 """MiniLM + fold-fitted UMAP + K-means: repeated five-fold CSAI-M."""
+import os
+
+os.environ["USE_TF"] = "0"
+os.environ["USE_TORCH"] = "1"
+
 from csai import CSAIEvaluator
 from sklearn.cluster import KMeans
 from sklearn.datasets import fetch_20newsgroups
