@@ -12,14 +12,6 @@
 - Provides raw and relative scores, support counts and assignment-stability diagnostics.
 - Supports empirical cluster-count selection using identical folds across candidate counts.
 
-## Try CSAI-M online
-
-[Open the CSAI-M Web Evaluator](https://huggingface.co/spaces/Adane004/CSAI-M)
-
-Upload a CSV, Excel or TSV file, or try an example dataset, to assess the stability
-of your clustering (CSAI-M) and its validity relative to chance (CSAI-M\*), and to
-select the best number of clusters and algorithm. No installation required.
-
 ## Requirements
 
 Python 3.10–3.12. This release retains NumPy 1.x compatibility; Python 3.13 and later are not supported by this dependency set. From the downloaded repository folder, install the dependencies for the text example:
@@ -244,6 +236,13 @@ Run the package checks with:
 ```bash
 python -m unittest discover -s tests -v
 ```
+## Try CSAI-M online
+
+[Open the CSAI-M Web Evaluator](https://huggingface.co/spaces/Adane004/CSAI-M)
+
+Upload a CSV, Excel or TSV file, or try an example dataset, to assess the stability
+of your clustering (CSAI-M) and its validity relative to chance (CSAI-M\*), and to
+select the best number of clusters and algorithm. No installation required.
 
 ## Citation & Origin
 
