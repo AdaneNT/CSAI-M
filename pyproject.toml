@@ -30,7 +30,7 @@ dependencies = ["numpy>=1.23,<2", "pandas>=1.5,<3", "scikit-learn>=1.2,<1.8", "s
 [project.urls]
 Homepage = "https://github.com/AdaneNT/CSAI-M"
 Repository = "https://github.com/AdaneNT/CSAI-M"
-Documentation = "https://github.com/AdaneNT/CSAI-M/blob/main/README_detailed.md"
+Documentation = "https://github.com/AdaneNT/CSAI-M#readme"
 Issues = "https://github.com/AdaneNT/CSAI-M/issues"
 
 [project.optional-dependencies]
