@@ -24,29 +24,28 @@ python -m pip install -r requirements.txt
 
 Use a fresh virtual environment. The distribution is named `csai-m`, but Python imports use `csai`. The original CSAI package also uses `csai`; do not install both distributions in the same environment.
 
-Install from local source (available before the PyPI release):
+Install from PyPI:
 
 ```bash
-python -m pip install .
+python -m pip install csai-m
 ```
 
 For MiniLM and UMAP support:
 
 ```bash
-python -m pip install '.[text]'
+python -m pip install "csai-m[text]"
 ```
 
-After version 0.5.0 is published on PyPI, install it with:
+To install from source (for development), run from the downloaded repository folder:
 
 ```bash
-python -m pip install "csai-m==0.5.0"
-# Optional MiniLM and UMAP dependencies:
-python -m pip install "csai-m[text]==0.5.0"
+python -m pip install .
+python -m pip install ".[text]"
 ```
 
 Other extras are `umap` (dimensionality reduction), `plot` (Matplotlib), and `notebook` (JupyterLab). Base installation is sufficient for `PrecomputedCSAIMEvaluator`; `CSAIEvaluator` additionally needs `umap` or `text`.
 
-Source and detailed documentation: [AdaneNT/CSAI-M](https://github.com/AdaneNT/CSAI-M). Repository links require access while the repository is private.
+Source and detailed documentation: [AdaneNT/CSAI-M](https://github.com/AdaneNT/CSAI-M).
 
 ## Quick Start: Numerical Data
 
